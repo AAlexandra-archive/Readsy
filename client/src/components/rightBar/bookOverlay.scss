@@ -1,0 +1,112 @@
+@use "sass:color";
+@use "../../style.scss" as *;
+
+.overlay {
+  @include themify($themes) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+    .overlay-inner {
+      background: themed("bg");
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+
+      .close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #f0544f;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+
+        &:hover {
+          background: color.adjust(#f0544f, $lightness: -10%);
+        }
+      }
+
+      .inner-box {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 15px;
+
+        img {
+          width: 100px;
+          height: 150px;
+          object-fit: cover;
+          border-radius: 4px;
+        }
+
+        .info {
+          flex: 1;
+
+          h1 {
+            font-size: 18px;
+            color: themed("textColor");
+            margin: 0 0 10px;
+            line-height: 1.4;
+          }
+
+          h3 {
+            font-size: 16px;
+            color: themed("textColorSoft");
+            margin: 0 0 5px;
+          }
+
+          h4 {
+            font-size: 14px;
+            color: themed("textColorSoft");
+            margin: 0 0 10px;
+
+            span {
+              color: themed("textColor");
+              margin-left: 5px;
+            }
+          }
+
+          a {
+            text-decoration: none;
+
+            button {
+              background: #5271ff;
+              color: white;
+              border: none;
+              padding: 8px 16px;
+              border-radius: 4px;
+              cursor: pointer;
+              font-size: 14px;
+
+              &:hover {
+                background: color.adjust(#5271ff, $lightness: -10%);
+              }
+            }
+          }
+        }
+      }
+
+      .description {
+        font-size: 14px;
+        color: themed("textColorSoft");
+        line-height: 1.5;
+        margin: 0;
+      }
+    }
+  }
+}

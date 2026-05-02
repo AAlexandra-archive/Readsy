@@ -1,0 +1,113 @@
+@use "sass:color";
+@use "../../style.scss" as *;
+
+.rightBar {
+  @include themify($themes) {
+    flex: 3;
+    position: sticky;
+    top: 70px;
+    max-height: calc(100vh - 70px);
+    overflow-y: scroll;
+    background-color: themed("bgSoft");
+
+    @include mobile {
+      display: none;
+    }
+
+    @include tablet {
+      display: none;
+    }
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .container {
+      padding: 20px;
+
+
+      .item {
+        -webkit-box-shadow: 0px 0px 15px 1px rgba(0, 0, 0, 0.09);
+        -moz-box-shadow: 0px 0px 15px 1px rgba(0, 0, 0, 0.09);
+        box-shadow: 0px 0px 15px 1px rgba(0, 0, 0, 0.09);
+        padding: 20px;
+        margin-bottom: 20px;
+        background-color: themed("bg");
+        max-height: 570px;
+        display: flex;
+        flex-direction: column;
+
+        span {
+          color: gray;
+        }
+
+        .search-bar {
+          flex-shrink: 0;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-bottom: 15px;
+          position: relative;
+          z-index: 10;
+
+          input {
+            padding: 8px;
+            border: 1px solid themed("border");
+            border-radius: 4px;
+            flex: 1 1 160px;
+            min-width: 0;
+            background-color: themed("bg");
+            color: themed("textColor");
+            font-size: 14px;
+          }
+
+          button {
+            font: inherit;
+            max-width: 100%;
+          }
+        }
+
+        .genre-dropdown {
+          position: absolute;
+          top: 100%;
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: themed("bg");
+          border: 1px solid themed("border");
+          border-radius: 4px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          max-height: 150px;
+          overflow-y: auto;
+          z-index: 10;
+          width: 200px;
+
+          .genre-option {
+            padding: 8px 12px;
+            color: themed("textColor");
+            font-size: 14px;
+            cursor: pointer;
+
+            &:hover {
+              background-color: themed("bgSoft");
+            }
+          }
+        }
+
+      }
+
+      .book-results {
+        overflow-y: auto;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      p {
+        color: themed("textColorSoft");
+        text-align: center;
+        font-size: 14px;
+      }
+    }
+  }
+}

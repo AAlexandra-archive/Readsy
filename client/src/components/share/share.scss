@@ -1,0 +1,188 @@
+@use "../../style.scss";
+
+.share {
+  @include style.themify(style.$themes) {
+    -webkit-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+    -moz-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+    box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+    border-radius: 20px;
+    background-color: style.themed("bg");
+    color: style.themed("textColor");
+    margin-bottom: 20px;
+
+    .container {
+      padding: 20px;
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        img {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+
+        input {
+          border: none;
+          outline: none;
+          padding: 20px 10px;
+          background-color: transparent;
+          width: 60%;
+          color: style.themed("textColor");
+        }
+      }
+
+      hr {
+        margin: 20px 0px;
+        border: none;
+        height: 0.5px;
+        background-color: style.themed("border");
+      }
+
+      .selected-book,
+      .selected-file {
+        padding: 10px;
+        background-color: style.themed("bgSoft");
+        border-radius: 4px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 13px;
+
+        span {
+          flex: 1;
+        }
+
+        button {
+          border: none;
+          background: none;
+          cursor: pointer;
+          padding: 0;
+          color: style.themed("textColor");
+          font-size: 16px;
+        }
+      }
+
+      .bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .left {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+
+          .item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+
+            img {
+              height: 20px;
+            }
+
+            span {
+              font-size: 12px;
+              color: gray;
+            }
+          }
+        }
+        .right {
+          button {
+            padding: 10px 20px;
+            border: 1px solid style.themed("border");
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: style.themed("textColor");
+            background-color: style.themed("bgSoft");
+
+            &:hover {
+              background-color: style.themed("border");
+            }
+          }
+        }
+      }
+
+      .book-search {
+        margin-top: 10px;
+        margin-bottom: 10px;
+
+        input {
+          width: 100%;
+          padding: 10px;
+          border: 1px solid style.themed("border");
+          border-radius: 6px;
+          background-color: style.themed("bgSoft");
+          color: style.themed("textColor");
+          margin-bottom: 10px;
+
+          &:focus {
+            outline: none;
+            border-color: #5271ff;
+          }
+        }
+
+        .book-results {
+          max-height: 300px;
+          overflow-y: auto;
+          border: 1px solid style.themed("border");
+          border-radius: 6px;
+          background-color: style.themed("bgSoft");
+
+          &::-webkit-scrollbar {
+            width: 8px;
+          }
+
+          &::-webkit-scrollbar-track {
+            background: transparent;
+          }
+
+          &::-webkit-scrollbar-thumb {
+            background: style.themed("border");
+            border-radius: 4px;
+          }
+
+          .book-result {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-bottom: 1px solid style.themed("border");
+
+            &:last-child {
+              border-bottom: none;
+            }
+
+            &:hover {
+              background-color: style.themed("bg");
+            }
+
+            img {
+              width: 50px;
+              height: 75px;
+              object-fit: cover;
+              border-radius: 4px;
+              flex-shrink: 0;
+            }
+
+            span {
+              flex: 1;
+              font-size: 14px;
+              color: style.themed("textColor");
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+          }
+        }
+      }
+    }
+  }
+}

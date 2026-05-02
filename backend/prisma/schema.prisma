@@ -1,0 +1,147 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id String @id @default(uuid())
+  username String @unique
+  name String
+  email String @unique 
+  password String 
+  profilePic String?
+
+  createdAt DateTime @default(now())
+  readListItems ReadListItem[]
+  posts Post[] @relation("PostCreator")
+  comments Comment[] @relation("CommentCreator")
+  stories Story[] @relation("StoryCreator")
+  books Book[] @relation("BookAdded")
+  postLikes PostLike[] @relation("UserPostLikes")
+
+  followedBy Follower[] @relation("FollowedBy")
+  followingUsers Follower[] @relation("FollowingUsers")
+}
+
+model Follower {
+  id String @id @default(uuid())
+  followerId String
+  followingId String
+
+  createdAt DateTime @default(now())
+
+  
+  follower User @relation("FollowingUsers", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("FollowedBy", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+}
+
+
+model Book {
+  id String @id @default(uuid())
+  googleId String @unique
+  title String 
+  authors String[] 
+  thumbnail String?
+  publisher String?
+  publishedYear Int?
+  description String?
+  addedBy String?
+
+  user User? @relation("BookAdded", fields: [addedBy], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  readListItems ReadListItem[]
+  posts Post[] @relation("BookReferenced")    
+}
+
+model ReadListItem {
+  id String @id @default(uuid())
+  userId String
+  bookId String
+  status ReadListStatus @default(TBR)
+  rating Int? 
+  review String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id])
+
+  @@unique([userId, bookId])
+}
+
+enum ReadListStatus {
+  TBR
+  CURRENTLY_READING
+  READ 
+  DNF
+}
+
+model Post {
+  id String @id @default(uuid())
+  createdBy String 
+  content String 
+  bookId String?
+  imgUrl String? 
+
+  likesIndex Int @default(0)
+  commentsIndex Int @default(0)
+  sharesIndex Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+  creator User @relation("PostCreator", fields: [createdBy], references: [id], onDelete: Cascade)
+  book Book? @relation("BookReferenced", fields: [bookId], references: [id], onDelete: Cascade)
+  comments Comment[] @relation("MadeOnPost")
+  likes PostLike[] @relation("PostLikes")
+}
+
+model Comment {
+  id String @id @default(uuid())
+  createdBy String
+  onPost String
+  content String 
+  likesIndex Int @default(0)
+  repliesIndex Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+  creator User @relation("CommentCreator", fields: [createdBy], references: [id], onDelete: Cascade)
+  madeOnPost Post @relation("MadeOnPost", fields: [onPost], references: [id], onDelete: Cascade)
+}
+
+
+model Story {
+  id String @id @default(uuid())
+  userId String
+  imgUrl String 
+
+  createdAt DateTime @default(now())
+  user User @relation("StoryCreator", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+}
+
+model PostLike {
+  id String @id @default(uuid())
+  userId String
+  postId String
+  createdAt DateTime @default(now())
+  
+  user User @relation("UserPostLikes", fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation("PostLikes", fields: [postId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, postId])
+}

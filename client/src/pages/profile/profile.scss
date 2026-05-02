@@ -1,0 +1,292 @@
+@use "../../style.scss";
+
+.profile-main {
+  padding: 30px 70px;
+  @include style.themify(style.$themes) {
+    background-color: style.themed("bgSoft");
+
+    .friends-shadow-box {
+      width: 600px;
+      height: 350px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-top: 20px;
+      margin-bottom: 90px;
+      box-sizing: border-box;
+      -webkit-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      -moz-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      border-radius: 20px;
+      background-color: style.themed("bg");
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow: hidden;
+      
+      .friends-lists {
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+        width: 100%;
+        height: 100%;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+      .followers-list,
+      .following-list {
+        flex: 1 1 0;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+      .scroll-list {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 6px;
+        
+        &::-webkit-scrollbar {
+          width: 6px;
+        }
+        
+        &::-webkit-scrollbar-track {
+          background: style.themed("bgSoft");
+          border-radius: 3px;
+        }
+        
+        &::-webkit-scrollbar-thumb {
+          background: style.themed("border");
+          border-radius: 3px;
+          
+          &:hover {
+            background: style.themed("textColorSoft");
+          }
+        }
+      }
+      h2 {
+        margin-bottom: 10px;
+        font-size: 18px;
+        font-weight: 600;
+        text-align: left;
+        flex-shrink: 0;
+      }
+
+      .friend-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid style.themed("border");
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        img {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          object-fit: cover;
+          flex-shrink: 0;
+        }
+
+        .info {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          min-width: 0;
+
+          a {
+            text-decoration: none;
+            color: inherit;
+          }
+
+          strong {
+            font-size: 14px;
+            font-weight: 600;
+            color: style.themed("textColor");
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+
+          span {
+            font-size: 12px;
+            color: style.themed("textColorSoft");
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+        }
+
+        button {
+          flex-shrink: 0;
+          white-space: nowrap;
+        }
+      }
+    }
+
+    .profile-page {
+      padding: 20px 70px;
+      min-height: 140px;
+      -webkit-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      -moz-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      border-radius: 20px;
+      background-color: style.themed("bg");
+      color: style.themed("textColor");
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 20px;
+
+      @include style.mobile {
+        flex-direction: column;
+        min-height: 180px;
+        padding: 20px;
+        margin-top: 100px;
+        gap: 16px;
+      }
+
+      .profile-picture-section {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 110px;
+        width: 110px;
+        @include style.mobile {
+          width: 90px;
+          height: 90px;
+        }
+        .profile-picture {
+          width: 100px;
+          height: 100px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 3px solid style.themed("border");
+          background: #f0f0f0;
+          @include style.mobile {
+            width: 80px;
+            height: 80px;
+          }
+        }
+      }
+
+      .profile-info-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 1;
+        gap: 10px;
+        h1 {
+          margin: 0;
+          font-size: 2rem;
+        }
+        p {
+          margin: 0 0 10px 0;
+          color: style.themed("textColorSoft");
+        }
+       }
+    }
+     
+    .profile-books {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 320px;
+      overflow: hidden;
+      box-sizing: border-box;
+      -webkit-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      -moz-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      border-radius: 20px;
+      background-color: style.themed("bg");
+      padding: 20px;
+
+      .book-filters {
+        margin-bottom: 12px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .filter-label {
+          font-size: 14px;
+          color: style.themed("textColor");
+        }
+
+        .filter-dropdown {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          background-color: style.themed("bg");
+          border: 1px solid style.themed("border");
+          border-radius: 4px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          min-width: 150px;
+          z-index: 10;
+          margin-top: 4px;
+
+          .filter-option {
+            padding: 10px 16px;
+            color: style.themed("textColor");
+            font-size: 14px;
+            cursor: pointer;
+
+            &:hover {
+              background-color: style.themed("bgSoft");
+            }
+          }
+        }
+      }
+
+      .book-carousel {
+        height: 100%;
+        align-items: stretch;
+
+        .viewport {
+          height: calc(100% - 40px);
+        }
+
+        .track {
+          align-items: flex-start;
+        }
+
+        .book-card {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+
+          img {
+            height: 68%;
+            object-fit: cover;
+          }
+        }
+      }
+    }
+
+    .posts {
+      width: 100%;
+      max-width: 760px;
+      margin: 18px auto 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .share {
+        width: 100%;
+      }
+
+      .posts-list {
+        width: 100%;
+      }
+    }
+  }
+}

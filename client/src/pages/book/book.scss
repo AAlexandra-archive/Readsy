@@ -1,0 +1,122 @@
+@use "../../style.scss";
+
+.book {
+  @include style.themify(style.$themes) {
+    padding: 20px 70px;
+    background-color: style.themed("bgSoft");
+    min-height: 100vh;
+
+    .book-header {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 30px;
+      align-items: flex-start;
+      padding-bottom: 20px;
+      border-bottom: 1px solid style.themed("border");
+
+      img {
+        width: 150px;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0px 0px 15px 1px rgba(0, 0, 0, 0.09);
+        flex-shrink: 0;
+      }
+
+      .info {
+        flex: 1;
+
+        h1 {
+          margin: 0 0 10px 0;
+          font-size: 2rem;
+          color: style.themed("textColor");
+        }
+
+        p {
+          margin: 0 0 15px 0;
+          font-size: 16px;
+          color: style.themed("textColorSoft");
+        }
+
+        button {
+          padding: 10px 20px;
+          border: 1px solid style.themed("border");
+          border-radius: 4px;
+          cursor: pointer;
+          font-size: 14px;
+          font-weight: 500;
+          background-color: style.themed("bgSoft");
+          color: style.themed("textColor");
+          transition: background-color 0.2s;
+          display: block;
+          margin-bottom: 10px;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          &:hover {
+            background-color: style.themed("border");
+          }
+        }
+      }
+    }
+
+    .content-wrapper {
+      max-width: 900px;
+      margin: 20px auto 0 auto;
+      -webkit-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      -moz-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      border-radius: 20px;
+      background-color: style.themed("bg");
+      padding: 30px;
+
+      .description {
+        font-size: 16px;
+        line-height: 1.6;
+        color: style.themed("textColor");
+        margin: 0 0 30px 0;
+        white-space: pre-wrap;
+      }
+
+      .reviews {
+        h2 {
+          font-size: 20px;
+          font-weight: 600;
+          color: style.themed("textColor");
+          margin: 0 0 20px 0;
+        }
+
+        .review {
+          padding: 15px;
+          margin-bottom: 15px;
+          background-color: style.themed("bgSoft");
+          border-radius: 8px;
+          border-left: 4px solid #5271ff;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          strong {
+            display: block;
+            color: style.themed("textColor");
+            margin-bottom: 5px;
+            font-size: 14px;
+          }
+
+          p {
+            margin: 5px 0;
+            color: style.themed("textColorSoft");
+            font-size: 14px;
+
+            &:first-of-type {
+              color: #5271ff;
+              font-weight: 500;
+            }
+          }
+        }
+      }
+    }
+  }
+}

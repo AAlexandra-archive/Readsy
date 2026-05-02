@@ -1,0 +1,26 @@
+@use "../../style.scss";
+
+.bookPosts {
+  @include style.themify(style.$themes) {
+    padding: 30px 70px;
+    background-color: style.themed("bgSoft");
+
+    .posts-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px;
+      background-color: style.themed("bg");
+      border-radius: 20px;
+      -webkit-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      -moz-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+      box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+
+      h2 {
+        margin-bottom: 30px;
+        color: style.themed("textColor");
+        font-size: 24px;
+        font-weight: 600;
+      }
+    }
+  }
+}
